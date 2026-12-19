@@ -3,8 +3,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { contact, whatsappHref } from "@/lib/content/site";
-import { outletForPath } from "@/lib/content/outlets";
+import { contactLinks } from "@/lib/content/site";
+import { isHospitalityPath, outletForPath, type Outlet } from "@/lib/content/outlets";
 import { group } from "@/lib/content/group";
 import { Eyebrow } from "@/components/ui/SectionHead";
 import { Icon } from "@/components/ui/Icon";
@@ -159,26 +159,33 @@ export function EnquiryDialog() {
             onSent={() => {
               sent.current = true;
             }}
+            footer={(chosen) => <QuickContact chosen={chosen} pathname={pathname} />}
           />
-
-          <div className="mt-4 hidden flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line pt-3 text-[13.5px] sm:flex">
-            <a
-              href={contact.phoneHref}
-              className="inline-flex min-h-11 items-center gap-2 text-muted transition-colors hover:text-ink"
-            >
-              <Icon name="phone" size={16} className="text-gold-deep" /> or call {contact.phoneDisplay}
-            </a>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline-offset-4 hover:underline"
-            >
-              <Icon name="whatsapp" size={16} /> Chat on WhatsApp
-            </a>
-          </div>
         </div>
       </div>
     </dialog>
+  );
+}
+
+/** Call or WhatsApp instead: the chosen outlet's number, or the page's until one is chosen. */
+function QuickContact({ chosen, pathname }: { chosen: Outlet | undefined; pathname: string }) {
+  const { phoneDisplay, phoneHref, whatsappHref } = contactLinks(chosen ? chosen.division === "Zyra Hospitality" : isHospitalityPath(pathname));
+  return (
+    <div className="mt-4 hidden flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line pt-3 text-[13.5px] sm:flex">
+      <a
+        href={phoneHref}
+        className="inline-flex min-h-11 items-center gap-2 text-muted transition-colors hover:text-ink"
+      >
+        <Icon name="phone" size={16} className="text-gold-deep" /> or call {phoneDisplay}
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline-offset-4 hover:underline"
+      >
+        <Icon name="whatsapp" size={16} /> Chat on WhatsApp
+      </a>
+    </div>
   );
 }

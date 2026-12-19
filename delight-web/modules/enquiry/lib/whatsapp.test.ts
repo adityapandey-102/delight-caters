@@ -38,6 +38,13 @@ describe("whatsappEnquiryUrl", () => {
     expect(new URL(url).searchParams.get("text")).toBe(buildEnquiryMessage(base));
   });
 
+  it("sends hotel enquiries to the hospitality number, food ones to the group's", () => {
+    for (const outlet of ["sterling-inn", "sterling-plaza", "olive"] as const)
+      expect(whatsappEnquiryUrl({ ...base, outlet })).toMatch(/^https:\/\/wa\.me\/917411239805\?/);
+    for (const outlet of ["delight-caterers", "bombay-kulfi", "aero-bites"] as const)
+      expect(whatsappEnquiryUrl({ ...base, outlet })).toMatch(/^https:\/\/wa\.me\/919187918179\?/);
+  });
+
   it("encodes characters that would otherwise break the link", () => {
     const url = whatsappEnquiryUrl({ ...base, message: "Lunch & dinner #veg?\nThanks" });
     const query = url.slice(url.indexOf("?text=") + 6);

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { company, contact, contactPage, whatsappHref } from "@/lib/content/site";
+import { company, contactLinks, contactPage } from "@/lib/content/site";
 import { Eyebrow } from "@/components/ui/SectionHead";
 import { Reveal } from "@/components/ui/motion";
 import { Arrow } from "@/components/ui/Arrow";
@@ -50,9 +50,10 @@ export function CtaCard({ photo = PHOTO, compact = false, children }: { photo?: 
 /**
  * The closing call to action, used on every page above the footer: "Let's plan
  * your perfect event", with the page's enquiry button, a call button and
- * WhatsApp, on the closing card.
+ * WhatsApp, on the closing card. `hospitality` uses the hotels' number.
  */
-export default function CtaBand({ label = "Enquire now" }: { label?: string }) {
+export default function CtaBand({ label = "Enquire now", hospitality = false }: { label?: string; hospitality?: boolean }) {
+  const { phoneDisplay, phoneHref, whatsappHref } = contactLinks(hospitality);
   const [line1, line2] = splitTitle(contactPage.title, 3);
 
   return (
@@ -67,9 +68,9 @@ export default function CtaBand({ label = "Enquire now" }: { label?: string }) {
         <a href="#enquiry" className="btn-onyx shine group">
           {label} <Arrow />
         </a>
-        <a href={contact.phoneHref} className="btn-ghost bg-wall-lit/80">
+        <a href={phoneHref} className="btn-ghost bg-wall-lit/80">
           <Icon name="phone" size={16} />
-          {contact.phoneDisplay}
+          {phoneDisplay}
         </a>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-ghost bg-wall-lit/80">
           <Icon name="whatsapp" size={16} />

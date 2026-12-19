@@ -1,3 +1,4 @@
+import { hospitalityContact } from "./site";
 import type { Venue } from "./types";
 
 /**
@@ -35,7 +36,7 @@ export const hospitality = {
 };
 
 const sterlingReservations = "Reservations@sterlinginnhotels.com";
-const sterlingPhone = { display: "+91 77958 96731", href: "tel:+917795896731" };
+const hotelPhone = { display: hospitalityContact.phoneDisplay, href: hospitalityContact.phoneHref };
 
 export const sterlingInn: Venue = {
   slug: "sterling-inn",
@@ -82,7 +83,7 @@ export const sterlingInn: Venue = {
   ],
   contact: {
     address: "48, 49 2nd Cross, Kempegowda International Airport Road, Chandramouleshwara Layout, Hunasamaranahalli, Bengaluru, Karnataka 562157",
-    phone: sterlingPhone,
+    phone: hotelPhone,
     email: sterlingReservations,
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sterling+Inn+Hunasamaranahalli+Bengaluru+562157",
     instagram: "https://www.instagram.com/delight.hospitality_stays/",
@@ -154,7 +155,7 @@ export const sterlingPlaza: Venue = {
   ],
   contact: {
     address: "Site no. 130, Khata no. 11, 4th Cross, Chandramouleshwara Layout, KIA Road, Hunasamaranahalli, Bengaluru, Karnataka 562157",
-    phone: sterlingPhone,
+    phone: hotelPhone,
     email: sterlingReservations,
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sterling+Plaza+Hunasamaranahalli+Bengaluru+562157",
     instagram: "https://www.instagram.com/delight.hospitality_stays/",
@@ -215,8 +216,9 @@ export const olive: Venue = {
     { caption: "Your room is ready — unwind", poster: "/media/hospitality/olive-reel.webp", video: "/media/hospitality/olive-reel.mp4", href: "/hospitality/olive" },
   ],
   contact: {
-    // DUMMY — Olive's exact address, phone and booking link to be shared by the client.
+    // DUMMY — Olive's exact address and booking link to be shared by the client.
     address: "Near Kempegowda International Airport, Hunasamaranahalli, Bengaluru, Karnataka 562157",
+    phone: hotelPhone,
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Olive+Hotel+Bengaluru+Airport",
     mapQuery: "Hunasamaranahalli, Bengaluru, Karnataka 562157",
     instagram: "https://www.instagram.com/delight.hospitality_stays/",

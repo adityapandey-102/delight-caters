@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { contact, whatsappHref } from "@/lib/content/site";
-import { enquiryLabel } from "@/lib/content/outlets";
+import { contactLinks } from "@/lib/content/site";
+import { enquiryLabel, isHospitalityPath } from "@/lib/content/outlets";
 import { Icon } from "@/components/ui/Icon";
 
 /* Shown once the visitor has scrolled past ~60% of the first screen. */
@@ -28,6 +28,7 @@ const serverPastFold = () => false;
  */
 export function FloatingActions() {
   const pathname = usePathname();
+  const { phoneDisplay, phoneHref, whatsappHref } = contactLinks(isHospitalityPath(pathname));
   const shown = useSyncExternalStore(subscribe, pastFold, serverPastFold);
   const motion = `transition-[opacity,translate] duration-500 ease-out-expo ${
     shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
@@ -65,8 +66,8 @@ export function FloatingActions() {
             {enquiryLabel(pathname)}
           </a>
           <a
-            href={contact.phoneHref}
-            aria-label={`Call ${contact.phoneDisplay}`}
+            href={phoneHref}
+            aria-label={`Call ${phoneDisplay}`}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-gold-light ring-1 ring-gold-light/30 transition-colors active:bg-gold-light/15"
           >
             <Icon name="phone" size={18} />

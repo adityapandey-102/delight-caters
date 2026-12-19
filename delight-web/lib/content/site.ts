@@ -49,6 +49,24 @@ export const contact = {
 
 export const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(contact.whatsappGreeting)}`;
 
+/** One number for calls and WhatsApp at every hotel (Sterling Inn, Sterling Plaza, Olive). Food & Beverages keeps `contact`. */
+export const hospitalityContact = {
+  phoneDisplay: "+91 74112 39805",
+  phoneHref: "tel:+917411239805",
+  whatsappNumber: "917411239805",
+  whatsappGreeting: "Hi Zyra Hospitality, I'm interested in a stay at your hotels. Please share more details.",
+} as const;
+
+/** The call and WhatsApp links for a part of the site: the hotels' number, or the group's. */
+export function contactLinks(hospitality: boolean) {
+  const c = hospitality ? hospitalityContact : contact;
+  return {
+    phoneDisplay: c.phoneDisplay,
+    phoneHref: c.phoneHref,
+    whatsappHref: `https://wa.me/${c.whatsappNumber}?text=${encodeURIComponent(c.whatsappGreeting)}`,
+  };
+}
+
 export const social = {
   instagram: { label: "@delightcaterersblr", href: "https://www.instagram.com/delightcaterersblr" },
   linkedin: { label: "Delight Caterers", href: "https://www.linkedin.com/company/delight-caterers-blr/" },

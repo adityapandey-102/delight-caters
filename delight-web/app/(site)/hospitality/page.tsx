@@ -43,7 +43,7 @@ export default function HospitalityPage() {
       <div id="hotels" className="scroll-mt-20">
         <Cuisines content={hotelIndex} />
       </div>
-      <CtaBand label="Book a stay" />
+      <CtaBand label="Book a stay" hospitality />
     </>
   );
 }

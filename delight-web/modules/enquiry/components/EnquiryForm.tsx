@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { genericHeading, outletBySlug, outlets, type OutletSlug } from "@/lib/content/outlets";
+import { genericHeading, outletBySlug, outlets, type Outlet, type OutletSlug } from "@/lib/content/outlets";
 import { emptyEnquiry, enquiryFields, validateEnquiry, type Enquiry, type EnquiryErrors, type EnquiryField, type EnquiryValues } from "../lib/enquirySchema";
 import { whatsappEnquiryUrl } from "../lib/whatsapp";
 
@@ -61,6 +61,7 @@ export function EnquiryForm({
   onSent,
   compact = false,
   defaultOutlet,
+  footer,
 }: {
   tone?: Tone;
   /** Put on whichever heading is showing (the form's, or "Thank you!") — e.g. for a dialog's aria-labelledby. */
@@ -76,6 +77,8 @@ export function EnquiryForm({
   compact?: boolean;
   /** Preselect the outlet whose page the visitor is on. */
   defaultOutlet?: OutletSlug;
+  /** Shown under the form, given the outlet chosen so far. */
+  footer?: (chosen: Outlet | undefined) => ReactNode;
 }) {
   const t = TONES[tone];
   const autoId = useId();
@@ -152,6 +155,7 @@ export function EnquiryForm({
             Send another enquiry
           </button>
         </div>
+        {footer?.(chosen)}
       </div>
     );
   }
@@ -275,6 +279,7 @@ export function EnquiryForm({
         {action}
       </button>
       <p className={`mt-3 text-center text-[12.5px] leading-snug ${t.helper}`}>You&rsquo;ll continue on WhatsApp with your details filled in</p>
+      {footer?.(chosen)}
     </form>
   );
 }
