@@ -21,7 +21,7 @@ function lanIPv4s(): string[] {
 const nextConfig: NextConfig = {
   cacheComponents: true,
   experimental: {
-    /** Set by `next upgrade --agent=security` (16.4.0 → 16.4.3, security advisory). */
+    /** Set by `next upgrade --agent=security` (16.4.3 → 16.5.3, security advisory). */
     agentUpgrade: "security",
   },
   partialPrefetching: true,
